@@ -19,10 +19,12 @@
 
 <body>
     <h2>Planet Details</h2>
-    <p>Planet name: <span id="name">{{ planet | safe }}</span></p>
+    <p>Planet name: <span id="name">{{ planet | safe }}</span></p>          <!-- | save: Autoescaping 비활성화 -->
     <p>Planet info: {{ info | safe }}</p>
+    <!-- 마크다운 사용 시 입력한 html 태그 그대로 html 랜더링 시에 보여줘야 하기 때문에 | save 사용 -->
     <br/>
     <p>Search in Google for more information about the planet: <span id="planet"/></p>
+    <!-- 입력값 추출 및 html 랜더링 -->
     <script>
         document.getElementById("planet").innerHTML = document.getElementById("name").textContent;
     </script>

@@ -93,11 +93,11 @@ class DB_CRUD_ops(object):
             res += "[QUERY] " + query + "\n"
 
             # a block list (aka restricted characters) that should not exist in user-supplied input
-            restricted_chars = ";%&^!#-"
+            restricted_chars = ";%&^!#-"        # 사용자 입력값에 대해 캐릭터 값 체크
             # checks if input contains characters from the block list
-            has_restricted_char = any([char in query for char in restricted_chars])
+            has_restricted_char = any([char in query for char in restricted_chars])         # 제한된 캐릭터를 가지고 있는지 확인
             # checks if input contains a wrong number of single quotes against SQL injection
-            correct_number_of_single_quotes = query.count("'") == 2
+            correct_number_of_single_quotes = query.count("'") == 2         # ' 개수 확인
 
             # performs the checks for good cyber security and safe software against SQL injection
             if has_restricted_char or not correct_number_of_single_quotes:
@@ -137,7 +137,7 @@ class DB_CRUD_ops(object):
             res += "[QUERY] " + query + "\n"
             if ';' in query:
                 res += "[SCRIPT EXECUTION]\n"
-                cur.executescript(query)
+                cur.executescript(query)            # 여러 개의 sql 쿼리문을 한 번에 실행
             else:
                 cur.execute(query)
                 query_outcome = cur.fetchall()
@@ -163,7 +163,7 @@ class DB_CRUD_ops(object):
             cur = db_con.cursor()
 
             if not isinstance(price, float):
-                raise Exception("ERROR: stock price provided is not a float")
+                raise Exception("ERROR: stock price provided is not a float")           # price는 실수값이면 안된다.
 
             res = "[METHOD EXECUTED] update_stock_price\n"
             # UPDATE stocks SET price = 310.0 WHERE symbol = 'MSFT'
@@ -198,7 +198,7 @@ class DB_CRUD_ops(object):
             cur = db_con.cursor()
 
             res = "[METHOD EXECUTED] exec_multi_query\n"
-            for query in filter(None, query.split(';')):
+            for query in filter(None, query.split(';')):            # 사용자가 입력한 쿼리를 ; 로 분리  
                 res += "[QUERY]" + query + "\n"
                 query = query.strip()
                 cur.execute(query)
@@ -230,7 +230,7 @@ class DB_CRUD_ops(object):
 
             res = "[METHOD EXECUTED] exec_user_script\n"
             res += "[QUERY] " + query + "\n"
-            if ';' in query:
+            if ';' in query:            # ; 문자 존재할 경우 다수 sql 쿼리문 실행
                 res += "[SCRIPT EXECUTION]"
                 cur.executescript(query)
                 db_con.commit()

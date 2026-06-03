@@ -26,7 +26,7 @@ var reqBody struct {
 func isValidEmail(email string) bool {
 	// The provided regular expression pattern for email validation by OWASP
 	// https://owasp.org/www-community/OWASP_Validation_Regex_Repository
-	emailPattern := `^[a-zA-Z0-9_+&*-]+(?:\.[a-zA-Z0-9_+&*-]+)*@(?:[a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}$`
+	emailPattern := `^[a-zA-Z0-9_+&*-]+(?:\.[a-zA-Z0-9_+&*-]+)*@(?:[a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}$`			// regular expression을 이용해 string이 valid한 email인지 확인
 	match, err := regexp.MatchString(emailPattern, email)
 	if err != nil {
 		return false
@@ -46,7 +46,7 @@ func loginHandler(w http.ResponseWriter, r *http.Request) {
 
 	if r.Method == "POST" {
 
-		decode := json.NewDecoder(r.Body)
+		decode := json.NewDecoder(r.Body)			// body를 json으로 디코딩
 		decode.DisallowUnknownFields()
 
 		err := decode.Decode(&reqBody)
@@ -57,19 +57,23 @@ func loginHandler(w http.ResponseWriter, r *http.Request) {
 		email := reqBody.Email
 		password := reqBody.Password
 
+		// 이메일 형식 체크
 		if !isValidEmail(email) {
-			log.Printf("Invalid email format: %q", email)
+			log.Printf("Invalid email format: %q", email)			// 로그로 이메일 포멧 출력 (email 유효성 검증) -> 찝찝..
 			http.Error(w, "Invalid email format", http.StatusBadRequest)
 			return
 		}
 
+		// 이메일 유효하면 password 획득
 		storedPassword, ok := testFakeMockUsers[email]
 		if !ok {
+			// 해당 이메일에 password가 없는 경우 에러
 			http.Error(w, "invalid email or password", http.StatusUnauthorized)
 			return
 		}
 
 		if password == storedPassword {
+			// 사용자 이메일과 password가 로그로 찍힘 (password 검증) -> 찝찝..
 			log.Printf("User %q logged in successfully with a valid password %q", email, password)
 			w.WriteHeader(http.StatusOK)
 		} else {

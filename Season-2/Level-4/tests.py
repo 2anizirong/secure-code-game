@@ -21,18 +21,18 @@ class MyTestCase(TestCase):
         return app
 
     def test_index_route(self):
-        response = self.client.get('/')
+        response = self.client.get('/')         # root 경로 접근 시
         self.assert200(response)
         self.assertTemplateUsed('index.html')
 
     def test_get_planet_info_invalid_planet(self):
-        planet = 'Pluto'
+        planet = 'Pluto'            # 없는 planet 이름
         expected_info = 'Unknown planet.'
         result = get_planet_info(planet)
         self.assertEqual(result, expected_info)
 
     def test_get_planet_info_valid_planet(self):
-        planet = 'Mercury'
+        planet = 'Mercury'          # 있는 planet 이름
         expected_info = 'The smallest and fastest planet in the Solar System.'
         result = get_planet_info(planet)
         self.assertEqual(result, expected_info)
@@ -43,7 +43,7 @@ class MyTestCase(TestCase):
         self.assert200(response)
         self.assertEqual(response.data.decode()[:15], '<!DOCTYPE html>')
 
-    def test_index_missing_planet(self):
+    def test_index_missing_planet(self):            # 행성 이름 넣지 않고 접속할 시
         response = self.client.post('/')
         self.assert200(response)
         self.assertEqual(response.data.decode(), '<h2>Please enter a planet name.</h2>')
@@ -54,7 +54,7 @@ class MyTestCase(TestCase):
         self.assertEqual(response.data.decode(), '<h2>Please enter a planet name.</h2>')
 
     def test_index_active_content_planet(self):
-        planet = "<script ...>"
+        planet = "<script ...>"         # < > 필터링 -> Blocked
         response = self.client.post('/', data={'planet': planet})
         self.assert200(response)
         self.assertEqual(response.data.decode(), '<h2>Blocked</h2></p>')

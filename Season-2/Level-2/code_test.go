@@ -36,7 +36,7 @@ func TestLoginHandler_ValidCredentials(t *testing.T) {
 }
 
 func TestLoginHandler_InvalidCredentials(t *testing.T) {
-	reqBody := `{"email": "user1@example.com", "password": "invalid_password"}`
+	reqBody := `{"email": "user1@example.com", "password": "invalid_password"}`		// password가 없음
 	req, err := http.NewRequest("POST", "/login", strings.NewReader(reqBody))
 	if err != nil {
 		t.Fatalf("Failed to create request: %v", err)
@@ -46,6 +46,7 @@ func TestLoginHandler_InvalidCredentials(t *testing.T) {
 	handler := http.HandlerFunc(loginHandler)
 	handler.ServeHTTP(recorder, req)
 
+	// unit test failed
 	if recorder.Code != http.StatusUnauthorized {
 		t.Errorf("Expected status code %d, but got %d", http.StatusUnauthorized, recorder.Code)
 	}

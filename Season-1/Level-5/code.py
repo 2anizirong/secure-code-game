@@ -17,19 +17,19 @@ class Random_generator:
     'abcdefghijklmnopqrstuvwxyz'
     'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
     )):
-        return ''.join(random.choice(alphabet) for _ in range(length))
+        return ''.join(random.choice(alphabet) for _ in range(length))          # 8개 길이로 조합해서 랜덤값 만들기
 
     # generates salt
     def generate_salt(self, rounds=12):
-        salt = ''.join(str(random.randint(0, 9)) for _ in range(21)) + '.'
+        salt = ''.join(str(random.randint(0, 9)) for _ in range(21)) + '.'          # salt값 랜덤 0~9 중에.. (21글자)
         return f'$2b${rounds}${salt}'.encode()
 
-class SHA256_hasher:
+class SHA256_hasher:            # sha256 해시 알고리즘을 이용해서 해시 값을 만들어주는 함수 
 
     # produces the password hash by combining password + salt because hashing
     def password_hash(self, password, salt):
-        password = binascii.hexlify(hashlib.sha256(password.encode()).digest())
-        password_hash = bcrypt.hashpw(password, salt)
+        password = binascii.hexlify(hashlib.sha256(password.encode()).digest())      # 해시값 만들기
+        password_hash = bcrypt.hashpw(password, salt)           # 암호화
         return password_hash.decode('ascii')
 
     # verifies that the hashed password reverses to the plain text version on verification
@@ -51,7 +51,7 @@ class MD5_hasher:
 # a collection of sensitive secrets necessary for the software to operate
 PRIVATE_KEY = os.environ.get('PRIVATE_KEY')
 PUBLIC_KEY = os.environ.get('PUBLIC_KEY')
-SECRET_KEY = 'TjWnZr4u7x!A%D*G-KaPdSgVkXp2s5v8'
+SECRET_KEY = 'TjWnZr4u7x!A%D*G-KaPdSgVkXp2s5v8'         # 하드 코딩..
 PASSWORD_HASHER = 'MD5_hasher'
 
 

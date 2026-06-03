@@ -28,7 +28,7 @@ class TaxPayer:
         # builds path
         base_dir = os.path.dirname(os.path.abspath(__file__))
         prof_picture_path = os.path.normpath(os.path.join(base_dir, path))
-        if not prof_picture_path.startswith(base_dir):
+        if not prof_picture_path.startswith(base_dir):          # prof_picture_path가 base_dir로 시작을 하지 않으면 에러
             return None
 
         with open(prof_picture_path, 'rb') as pic:

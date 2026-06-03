@@ -88,9 +88,10 @@ describe("Security tests", () => {
         .post("/ufo")
         .set("Content-Type", "application/xml")
         .send(xmlPayload)
-        .expect(400) // Expecting a 400 response due to security measures
+        .expect(400) // Expecting a 400 response due to security measures -> 400 응답을 기대함
         .end((err, res) => {
-          if (err) return done(err + "\n" +  res.text);
+          if (err) return done(err + "\n" +  res.text);     // 비동기 테스트 -> 응답이 없으면 자동으로 종료
+          // Invalid한 input을 request 했을 때 기대하는 응답이 Invalid XML가 포함되어 있을 경우에 정상적으로 unit test 종료
           expect(res.text).to.include("Invalid XML");
           done();
         });

@@ -1,14 +1,15 @@
 import unittest
-import code as c
+#import code as c
+import solution as c
 
 class TestOnlineStore(unittest.TestCase):
 
     # Example 1 - shows a valid and successful payment for a tv
     def test_1(self):
-        tv_item = c.Item(type='product', description='tv', amount=1000.00, quantity=1)
-        payment = c.Item(type='payment', description='invoice_1', amount=1000.00, quantity=1)
+        tv_item = c.Item(type='product', description='tv', amount=1000.00, quantity=1)          # 주문이 나가면 -1000
+        payment = c.Item(type='payment', description='invoice_1', amount=1000.00, quantity=1)           # 해당 product에 대한 지불이 들어옴 +1000
         order_1 = c.Order(id='1', items=[payment, tv_item])
-        self.assertEqual(c.validorder(order_1), 'Order ID: 1 - Full payment received!')
+        self.assertEqual(c.validorder(order_1), 'Order ID: 1 - Full payment received!')         # -1000 +1000 이니까 0 -> 이거 출력
 
     # Example 2 - successfully detects payment imbalance as tv was never paid
     def test_2(self):
@@ -20,13 +21,13 @@ class TestOnlineStore(unittest.TestCase):
     def test_3(self):
         tv_item = c.Item(type='product', description='tv', amount=1000.00, quantity=1)
         payment = c.Item(type='payment', description='invoice_3', amount=1000.00, quantity=1)
-        payback = c.Item(type='payment', description='payback_3', amount=-1000.00, quantity=1)
+        payback = c.Item(type='payment', description='payback_3', amount=-1000.00, quantity=1)          # -1000
         order_3 = c.Order(id='3', items=[payment, tv_item, payback])
         self.assertEqual(c.validorder(order_3), 'Order ID: 3 - Payment imbalance: $-1000.00')
 
     # Example 4 - handles invalid input such as placing an invalid order for 1.5 device
     def test_4(self):
-        tv = c.Item(type='product', description='tv', amount=1000, quantity=1.5)
+        tv = c.Item(type='product', description='tv', amount=1000, quantity=1.5)            # -1500
         order_1 = c.Order(id='1', items=[tv])
         try:
             c.validorder(order_1)

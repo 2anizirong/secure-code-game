@@ -13,10 +13,13 @@ Follow the instructions below to get started:
 
 from collections import namedtuple
 
-Order = namedtuple('Order', 'id, items')
-Item = namedtuple('Item', 'type, description, amount, quantity')
+# namedtuple로 만듦
+Order = namedtuple('Order', 'id, items')            # 아이템을 실제로 주문
+Item = namedtuple('Item', 'type, description, amount, quantity')        # 아이템 타입, 설명, 수량, 가격
 
+# 주문한 거 검증하는 함수
 def validorder(order: Order):
+    # 총 합계
     net = 0
 
     for item in order.items:
@@ -31,3 +34,5 @@ def validorder(order: Order):
         return "Order ID: %s - Payment imbalance: $%0.2f" % (order.id, net)
     else:
         return "Order ID: %s - Full payment received!" % order.id
+    
+# 주문을 했는데 주문했을 때 내역과 값이 같은지 확인 -> validator의 목적

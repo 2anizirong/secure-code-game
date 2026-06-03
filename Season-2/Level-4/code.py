@@ -36,7 +36,7 @@ planet_data = {
 def index():
     if request.method == 'POST':
         planet = request.form.get('planet')
-        sanitized_planet = re.sub(r'[<>{}[\]]', '', planet if planet else '')
+        sanitized_planet = re.sub(r'[<>{}[\]]', '', planet if planet else '')           # 제한된 필터링 수행
 
         if sanitized_planet:
             if 'script' in sanitized_planet.lower() :
@@ -46,7 +46,7 @@ def index():
                                    planet=sanitized_planet, 
                                    info=get_planet_info(sanitized_planet))
         else:
-            return '<h2>Please enter a planet name.</h2>'
+            return '<h2>Please enter a planet name.</h2>'       # 필터링 우회 시 임의 스크립트 코드가 index.html 에 주입
 
     return render_template('index.html')
 

@@ -25,6 +25,7 @@ const storage = multer.memoryStorage();
 const upload = multer({ storage });
 
 app.post("/ufo/upload", upload.single("file"), (req, res) => {
+  // 그냥 전달받은 파일명으로 path 이름을 만듦 -> 임의의 디렉토리의 파일을 업로드 할 수 있음/overWrite도 가능
   if (!req.file) {
     return res.status(400).send("No file uploaded.");
   }
@@ -40,18 +41,19 @@ app.post("/ufo/upload", upload.single("file"), (req, res) => {
 app.post("/ufo", (req, res) => {
   const contentType = req.headers["content-type"];
 
-  if (contentType === "application/json") {
+  if (contentType === "application/json") {     // contentType json
     console.log("Received JSON data:", req.body);
     res.status(200).json({ ufo: "Received JSON data from an unknown planet." });
-  } else if (contentType === "application/xml") {
+  } else if (contentType === "application/xml") {     // contentType이 xml
     try {
       const xmlDoc = libxmljs.parseXml(req.body, {
-        replaceEntities: true,
-        recover: true,
-        nonet: false,
+        replaceEntities: true,      // xml의 엔티티들을 교체 가능
+        recover: true,      // 특정 syntax 에러 자동으로 복구
+        nonet: false,     // no network: 네트워크 엑세스 허용
       });
 
       console.log("Received XML data from XMLon:", xmlDoc.toString());
+      // xml 외부 엔티티 참조 공격이 가능
 
       const extractedContent = [];
 
@@ -70,6 +72,7 @@ app.post("/ufo", (req, res) => {
         xmlDoc.toString().includes(".admin")
       ) {
         extractedContent.forEach((command) => {
+          // 명령 실행
           exec(command, (err, output) => {
             if (err) {
               console.error("could not execute command: ", err);
@@ -90,7 +93,7 @@ app.post("/ufo", (req, res) => {
       res.status(400).send("Invalid XML: " + error.message);
     }
   } else {
-    res.status(405).send("Unsupported content type");
+    res.status(405).send("Unsupported content type");     // unsupported content type일 때 405
   }
 });
 

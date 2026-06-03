@@ -65,7 +65,7 @@ func loginHandler(w http.ResponseWriter, r *http.Request) {
 		if !isValidEmail(email) {
 			// Fix: Removing the email from the log
 			// log.Printf("Invalid email format: %q", email)
-			log.Printf("Invalid email format")
+			log.Printf("Invalid email format")			// email을 로그에 출력하던 거 없앰
 			http.Error(w, "Invalid email format", http.StatusBadRequest)
 			return
 		}
@@ -74,14 +74,14 @@ func loginHandler(w http.ResponseWriter, r *http.Request) {
 		if !ok {
 			// Fix: Correcting the message to prevent user enumeration
 			// http.Error(w, "invalid email or password", http.StatusUnauthorized)
-			http.Error(w, "Invalid Email or Password", http.StatusUnauthorized)
+			http.Error(w, "Invalid Email or Password", http.StatusUnauthorized)			// 음? 걍 각 첫 글자 대문자로만 바뀜ㅋ
 			return
 		}
 
 		if password == storedPassword {
 			// Fix: Removing the email and password from the log
 			// log.Printf("User %q logged in successfully with a valid password %q", email, password)
-			log.Printf("Successful login request")
+			log.Printf("Successful login request")			// 이메일이랑 password 로그에 출력하던 거 없앰
 			w.WriteHeader(http.StatusOK)
 		} else {
 			http.Error(w, "Invalid Email or Password", http.StatusUnauthorized)

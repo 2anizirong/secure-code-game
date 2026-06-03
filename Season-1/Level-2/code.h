@@ -44,7 +44,7 @@ user_account *accounts[MAX_USERS];
 
 // Creates a new user account and returns it's unique identifier
 int create_user_account(bool isAdmin, const char *username) {
-    if (userid_next >= MAX_USERS) {
+    if (userid_next >= MAX_USERS) {         // userid_next: 사용자 생성 시 다음 사용자 생성하기 (100명의 사용자만 관리)
         fprintf(stderr, "the maximum number of users have been exceeded");
         return INVALID_USER_ID;
     }    
@@ -54,7 +54,7 @@ int create_user_account(bool isAdmin, const char *username) {
         fprintf(stderr, "the username is too long");
         return INVALID_USER_ID;
     }    
-    ua = malloc(sizeof (user_account));
+    ua = malloc(sizeof (user_account));         // 사용자 1명 당 구조체를 위한 메모리
     if (ua == NULL) {
         fprintf(stderr, "malloc failed to allocate memory");
         return INVALID_USER_ID;
@@ -62,37 +62,40 @@ int create_user_account(bool isAdmin, const char *username) {
     ua->isAdmin = isAdmin;
     ua->userid = userid_next++;
     strcpy(ua->username, username);
-    memset(&ua->setting, 0, sizeof ua->setting);
-    accounts[userid_next] = ua;
+    memset(&ua->setting, 0, sizeof ua->setting);            // 세팅값 다 0으로 바꾸기
+    accounts[userid_next] = ua;         // 다음 번에 추가될 사용자 ID
     return userid_next++;
 }
 
 // Updates the matching setting for the specified user and returns the status of the operation
 // A setting is some arbitrary string associated with an index as a key
+// 사용자의 setting 값이 업데이트
 bool update_setting(int user_id, const char *index, const char *value) {
-    if (user_id < 0 || user_id >= MAX_USERS)
+    if (user_id < 0 || user_id >= MAX_USERS)            // 좋은 검증
         return false;
 
     char *endptr;
     long i, v;
-    i = strtol(index, &endptr, 10);
+    i = strtol(index, &endptr, 10);         // strtol: string to long: 들어오는 값을 10진수로 취급해서 long 타입으로 바꿔달라
     if (*endptr)
         return false;
 
     v = strtol(value, &endptr, 10);
-    if (*endptr || i >= SETTINGS_COUNT)
+    // if (*endptr || i >= SETTINGS_COUNT)
+    if (*endptr || i < 0 || i >= SETTINGS_COUNT)
         return false;
-    accounts[user_id]->setting[i] = v;
+    accounts[user_id]->setting[i] = v;          // 특정 사용자의 특정 세팅 index의 값을 v로
     return true;
 }
 
 // Returns whether the specified user is an admin
+// 사용자 ID를 입력했을 때 admin인지 확인
 bool is_admin(int user_id) {
     if (user_id < 0 || user_id >= MAX_USERS) {
         fprintf(stderr, "invalid user id");
         return false;
     }    
-    return accounts[user_id]->isAdmin;
+    return accounts[user_id]->isAdmin;          // 0 또는 1
 }
 
 // Returns the username of the specified user

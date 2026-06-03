@@ -47,9 +47,11 @@ func TestLoginHandler_UserEnumeration_InvalidEmail(t *testing.T) {
 
 // If this test fails, please fix the code to not log sensitive information (code.go)
 func TestLoginHandler_SensitiveLog_InvalidEmail_FIXME(t *testing.T) {
+	// 로그로 출력되는 값을 버퍼에다가 출력되도록
 	var buf bytes.Buffer
 	log.SetOutput(&buf)
 
+	// 로그로 출력을 해주면 민감한 정보가 유출될 수 있음
 	reqBody := `{"email": "in.valid@ex@mple.com", "password": "password12345"}`
 	req, err := http.NewRequest("POST", "/login", strings.NewReader(reqBody))
 	if err != nil {
